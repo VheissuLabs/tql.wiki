@@ -1,5 +1,3 @@
-# Commands
-
 Running `tql` with nothing after it opens the connection list, which is how you
 will use it nearly all the time. The rest are for the things a full-screen
 interface is the wrong shape for.
