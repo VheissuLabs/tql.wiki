@@ -1,5 +1,3 @@
-# Keys
-
 Every key tql answers to, by where you are. `?` shows an abridged version of this
 inside the application.
 
