@@ -1,5 +1,3 @@
-# Developing tql
-
 tql is a Rust program. The interface is drawn with [ratatui](https://ratatui.rs)
 over crossterm; the CLI commands and the MCP server are thin layers over the same
 database code the interface uses. The only unusual parts are the drawing rules,
