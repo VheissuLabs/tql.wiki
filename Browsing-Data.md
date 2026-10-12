@@ -1,5 +1,3 @@
-# Browsing data
-
 Open a connection and you land in the browser: a table list on the left, a grid
 of rows on the right, and a status line under both. `\` hides the table list so
 the grid gets the whole width, and `tab` moves between the panes. Each pane's
