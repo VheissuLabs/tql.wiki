@@ -1,5 +1,3 @@
-# Configuration
-
 Every setting, what it does, and what it is if you never touch it.
 
 `tql settings`, or `:settings` and `ctrl+k` inside tql, opens every setting on one
