@@ -1,5 +1,3 @@
-# Editing data
-
 Select a cell and press `e` or `↵`. `↵` saves, `esc` cancels. An empty value
 writes `NULL`. `E` edits the whole row in a form, see
 [Editing a row in a form](#editing-a-row-in-a-form).
