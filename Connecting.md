@@ -1,5 +1,3 @@
-# Connecting
-
 Running `tql` with nothing after it opens the connection list, which is how you
 will use it nearly all the time. From there, `n` adds a connection and `↵` opens
 one.
