@@ -1,5 +1,3 @@
-# For agents
-
 An agent can reach your databases two ways, and both use the same engine, the same
 connections and the same rules as you.
 
