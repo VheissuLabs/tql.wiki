@@ -14,7 +14,7 @@ one.
 Adding and editing happen in a modal over the list, never by dropping out to a
 prompt sequence. `↑↓` picks a field, `↵` edits it with a real cursor (arrows,
 home, end, backspace, delete, paste), `ctrl+s` saves and `esc` cancels. Nothing
-is written until you save. The driver is cycled with `← →`, through all four.
+is written until you save. The driver is cycled with `← →`, through all eight.
 
 ## Opening by path or connection string
 
@@ -24,7 +24,7 @@ tql connect <path-or-dsn>     # the same command
 tql <path-or-dsn>             # the short form, same thing
 ```
 
-`open` takes a SQLite path or a connection string, remembers it, and drops you
+`open` takes a SQLite or DuckDB file or a connection string, remembers it, and drops you
 straight into it. Opening one you already have reuses that connection rather
 than saving a second.
 
@@ -37,7 +37,7 @@ tql connect 'mysql+ssh://forge@203.0.113.7/forge:secret@127.0.0.1?name=app&env=p
 
 | Argument or flag | What it does |
 | --- | --- |
-| `<path-or-dsn>` | a SQLite file, or a `mysql://`, `pgsql://`, `postgres://`, `sqlsrv://` or `mssql://` string; `mysql+ssh://` and the others with `+ssh` go through an SSH server first |
+| `<path-or-dsn>` | a SQLite or DuckDB file, or a `mysql://`, `pgsql://`, `postgres://`, `sqlsrv://`, `mssql://`, `libsql://`, `clickhouse://`, `redis://` or `valkey://` string (`clickhouses://`, `rediss://` and `valkeys://` for TLS); `mysql+ssh://` and the others with `+ssh` go through an SSH server first |
 | `--name=<name>` | what to call it in the connection list; on one already saved, a rename |
 | `--tag=<tag>` | what it *is*: `production`, `staging`, `dev` or `local`, which decides the color it wears; see [Tags and read only](#tags-and-read-only) |
 | `--peek` | open it without saving it |
@@ -76,9 +76,12 @@ encryption key), both `0600`.
 
 ### Schemes and defaults
 
-`mysql`, `mariadb`, `pgsql`, `postgres`, `postgresql`, `sqlsrv`, `mssql` and
-`sqlite` schemes are understood. The default port is filled in per driver
-(MySQL and MariaDB 3306, Postgres 5432, SQL Server 1433), credentials are
+`mysql`, `mariadb`, `pgsql`, `postgres`, `postgresql`, `sqlsrv`, `mssql`,
+`sqlite`, `libsql`, `clickhouse`, `clickhouses`, `redis`, `rediss`, `valkey`
+and `valkeys` schemes are understood, and an `https://` URL with an
+`authToken=` is libSQL. The default port is filled in per driver (MySQL and
+MariaDB 3306, Postgres 5432, SQL Server 1433, ClickHouse 8123 or 8443 over TLS,
+Redis and Valkey 6379), credentials are
 percent-decoded, and `?name=` sets the label shown in the title bar.
 
 ## Tags and read only
@@ -113,9 +116,32 @@ folded the next time.
 Press `e` on a group's header to rename it, for every connection in it. A name
 another group already has merges the two.
 
+## libSQL and Turso
+
+A libSQL connection is a URL and an auth token: `tql open
+"libsql://shop-you.turso.io?authToken=…"`, or the connection form's **URL** and
+**Auth token**. tql speaks Turso's HTTP API, so a self-hosted `sqld` works too
+(`http://127.0.0.1:8080`). Everything SQLite does works here, editing included.
+
+## ClickHouse
+
+ClickHouse connects over its HTTP interface, port 8123, or 8443 with an
+`ssl_mode` set (`clickhouses://` in a connection string). Databases switch with
+`b`, and every type shows as itself: arrays, maps and tuples as JSON, and big
+integers and decimals exactly. Tables are read only in tql: ClickHouse changes
+rows with background mutations, which do not fit editing a cell and writing it
+with `:w`. The SQL editor runs whatever the connection allows.
+
+## Redis and Valkey
+
+A Redis or Valkey connection opens a key browser in place of the table list:
+`tql open redis://:password@host:6379/0`, `rediss://` for TLS, or the
+connection form. See [Redis and Valkey](Redis-and-Valkey).
+
 ## Several databases on one server
 
-MySQL, Postgres and SQL Server connections are a server, not a single database.
+MySQL, Postgres, SQL Server and ClickHouse connections are a server, not a
+single database, and a Redis or Valkey server has its numbered databases.
 Press **`b`** to list the databases on that server and switch to one; the tables
 pane titles itself with the database you are in.
 
@@ -133,7 +159,7 @@ connection, so the connection still opens on its own database next time. It also
 drops the current filter, sort and any pending edits, since none of them mean
 anything in another database.
 
-A SQLite connection is one file, so `b` says as much and does nothing.
+A SQLite or DuckDB connection is one file, so `b` says as much and does nothing.
 
 ## Databases behind SSH
 
@@ -192,7 +218,7 @@ tql reads the connections TablePlus for Mac has saved and adds each one, with it
 group, its environment as a tag, and its SSH tunnel and TLS settings. Passwords
 come from the Keychain: macOS asks you to allow each one, and Deny leaves that
 one out. Connections tql already has are left alone, so running it again is safe;
-ones tql cannot open, such as Redis, are listed and skipped.
+ones tql cannot open, such as MongoDB, are listed and skipped.
 
 | Flag | What it does |
 | --- | --- |

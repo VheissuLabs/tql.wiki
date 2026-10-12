@@ -8,6 +8,7 @@ Fuller announcements for the recent releases live under `release-notes/`:
 
 | Release | |
 | --- | --- |
+| [0.14.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.14.0.md) | DuckDB, libSQL and Turso, ClickHouse, Redis and Valkey; schemas; schema-aware completion |
 | [0.13.2](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.13.2.md) | More of tql's shell commands, from inside tql (`:update`, `:open`, `:export database`, `:v`, `:help`) |
 | [0.13.1](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.13.1.md) | Show or hide the SQL editor (`\|`, `toggle_sql`), and wide-character fixes |
 | [0.13.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.13.0.md) | A settings screen, and a command palette everywhere |
@@ -17,6 +18,21 @@ Fuller announcements for the recent releases live under `release-notes/`:
 | [0.11.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.11.0.md) | `tql dump`, `tql load` and `tql sync`, and the TablePlus import |
 | [0.9.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.9.0.md) | SQL Server on macOS, and the agent commands |
 | [0.6.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.6.0.md) | The releases before 0.9 |
+
+## 0.14.0
+
+- Four new kinds of database: DuckDB files, libSQL and Turso, ClickHouse
+  (browse and query), and Redis and Valkey in a key browser of their own. See
+  [Connecting](Connecting) and [Redis and Valkey](Redis-and-Valkey).
+- Postgres and SQL Server list every schema under folding headers, and a table
+  outside your default schema is `schema.table` everywhere.
+- Completion offers schemas and their tables, and the columns of
+  `schema.table` ([#5](https://github.com/VheissuLabs/tql/issues/5)); `↵` takes
+  a suggestion as `tab` does, and `sql_keyword_case` sets the case keywords are
+  written in.
+- The status line shows where you are among all the rows, `8,501 of 50,000`,
+  estimated (`~4.9M`) on a big table that would be slow to count.
+- The insert-mode cursor in the SQL editor sits right after the text.
 
 ## 0.13.2
 

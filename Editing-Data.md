@@ -4,7 +4,9 @@ writes `NULL`. `E` edits the whole row in a form, see
 
 Editing requires a single-column primary key, which tql uses to target the row.
 Tables without one are read-only, as are connections flagged `read_only`
-(see [Tags and read only](Connecting#tags-and-read-only)).
+(see [Tags and read only](Connecting#tags-and-read-only)) and every ClickHouse
+table (see [ClickHouse](Connecting#clickhouse)). Redis and Valkey are edited in
+[the key browser](Redis-and-Valkey).
 
 ## Pending changes
 

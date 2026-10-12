@@ -13,6 +13,9 @@ tql query prod "select count(*) from orders where placed_at > now() - interval 1
 echo "select 1" | tql query prod -       # or pipe the statement in
 ```
 
+On Postgres and SQL Server a table outside your default schema is named
+`schema.table`, in `tql tables` and wherever you pass one.
+
 They never prompt or draw a screen. In a terminal they print a table; piped or
 captured, which is how an agent runs them, they print JSON. `--table` and `--json`
 choose either way. A refusal or a database error goes to stderr with a non-zero
