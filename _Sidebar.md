@@ -1,4 +1,4 @@
-**[tql](Home)**
+**[tql](TQL)**
 
 **Getting started**
 
