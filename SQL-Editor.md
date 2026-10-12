@@ -1,5 +1,3 @@
-# The SQL editor
-
 Press `s` (or `:sql`) for the SQL editor, which opens above the results.
 `ctrl+r` runs what you have typed, `esc` returns to browsing. Results replace the
 grid and are read-only, since they have no primary key to write back through.
