@@ -8,6 +8,10 @@ Fuller announcements for the recent releases live under `release-notes/`:
 
 | Release | |
 | --- | --- |
+| [0.16.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.16.0.md) | Snowflake single sign-on, and editing Snowflake and ClickHouse tables in the grid |
+| [0.15.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.15.0.md) | Snowflake, over its SQL API with a programmatic access token |
+| [0.14.2](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.14.2.md) | `tql connect`: open a saved connection by name, straight from the shell |
+| [0.14.1](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.14.1.md) | Fixes for SQL Server, ClickHouse and Redis/Valkey |
 | [0.14.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.14.0.md) | DuckDB, libSQL and Turso, ClickHouse, Redis and Valkey; schemas; schema-aware completion |
 | [0.13.2](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.13.2.md) | More of tql's shell commands, from inside tql (`:update`, `:open`, `:export database`, `:v`, `:help`) |
 | [0.13.1](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.13.1.md) | Show or hide the SQL editor (`\|`, `toggle_sql`), and wide-character fixes |
@@ -18,6 +22,33 @@ Fuller announcements for the recent releases live under `release-notes/`:
 | [0.11.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.11.0.md) | `tql dump`, `tql load` and `tql sync`, and the TablePlus import |
 | [0.9.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.9.0.md) | SQL Server on macOS, and the agent commands |
 | [0.6.0](https://github.com/VheissuLabs/tql/blob/main/release-notes/v0.6.0.md) | The releases before 0.9 |
+
+## 0.16.0
+
+- Snowflake signs in through the browser when no access token is saved, with
+  Snowflake's sign-in page or your company's single sign-on behind it. The
+  sign-in is saved with the connection and renewed, so the next launch, `tql
+  dump`, `tql export` and the MCP tools need no browser.
+- Snowflake and ClickHouse tables are edited in the grid. A Snowflake change
+  commits only if exactly the rows you edited changed; ClickHouse counts the
+  rows first and waits for the mutation. Tables with no primary key are
+  edited too, matching the row on its values, and a match that fits more than
+  one row changes nothing.
+
+## 0.15.0
+
+- Snowflake connections over its SQL API with a programmatic access token:
+  browse and query, schemas, declared keys for links and paging, and every
+  type shown as Snowflake writes it. Tables, columns and keys come from `SHOW`
+  commands, which do not wake the warehouse.
+- The connection form asks a Snowflake connection for its Account, Database,
+  Access token, Warehouse and Role.
+
+## 0.14.2
+
+- `tql connect <connection>` opens the saved connection you name, skipping the
+  list; `--db=<database>` opens another database on the same server for that
+  session.
 
 ## 0.14.0
 
