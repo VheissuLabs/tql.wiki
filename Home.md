@@ -2,7 +2,8 @@
 
 tql (pronounced *TEE-kwuhl*, like sequel) is a database client for the terminal,
 for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, DuckDB, libSQL and Turso,
-ClickHouse, Redis and Valkey, and the hosted databases that speak their protocol. It is written in Rust and ships as one file.
+ClickHouse, Snowflake, Redis and Valkey, and the hosted databases that speak
+their protocol. It is written in Rust and ships as one file.
 
 ## Why
 
@@ -61,7 +62,8 @@ tql 'mysql://user:pw@db.example.com:3306/shop'
 | **SQL Server** | built in, nothing else to install |
 | **DuckDB** | built in, any `.duckdb` file, schemas and all |
 | **libSQL** and **Turso** | built in, a `libsql://` URL and its auth token ([Connecting](Connecting#libsql-and-turso)) |
-| **ClickHouse** | built in, browse and query ([Connecting](Connecting#clickhouse)) |
+| **ClickHouse** | built in, browse, query and edit ([Connecting](Connecting#clickhouse)) |
+| **Snowflake** | built in, with an access token, a key pair or a browser sign-in ([Connecting](Connecting#snowflake)) |
 | **Redis** and **Valkey** | built in, a key browser of their own ([Redis and Valkey](Redis-and-Valkey)) |
 
 A hosted database that speaks the MySQL or PostgreSQL protocol connects the same

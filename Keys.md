@@ -98,8 +98,9 @@ is on [Commands](Commands#in-the-interface).
 | `:settings` | change your settings |
 | `:v` `:version` | show which version of tql this is |
 | `:update` | check for a newer tql and install it, while you keep working |
-| `:open <path or connection string>` | open a SQLite or DuckDB file or a `mysql://`, `pgsql://`, `sqlsrv://`, `libsql://`, `clickhouse://`, `redis://` or `valkey://` URL, saved to the connection list as `tql open` does |
+| `:open <path or connection string>` | open a SQLite or DuckDB file or a `mysql://`, `pgsql://`, `sqlsrv://`, `libsql://`, `clickhouse://`, `snowflake://`, `redis://` or `valkey://` URL, saved to the connection list as `tql open` does |
 | `:h` `:help` | the keys and commands |
+| `:sign-out` | on the connection list, forget the Snowflake browser sign-in saved with the highlighted connection |
 
 A command that belongs to the other screen says so: `:sql` on the connection list
 says it works once a connection is open.
@@ -286,6 +287,7 @@ A Redis or Valkey connection opens the key browser. See
 | `Y` | yank the connection string, password and all |
 | `d` / `u` | mark for deletion, or clear the marks |
 | `:w` | write the marked deletions |
+| `:sign-out` | forget the Snowflake browser sign-in saved with this connection |
 | `ctrl+k` | the command palette: these commands and every connection, by name |
 | `q` / `esc` | quit |
 
